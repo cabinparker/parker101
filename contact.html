@@ -26,22 +26,22 @@
       <section aria-labelledby="top">
         <h1 id="top">Contact us</h1>
         <p class="lede">Ask about a watch, book a service or just say hello. We reply within two working days.</p>
-        <!-- PLACEHOLDERS: replace these three details. -->
+        <!-- PLACEHOLDERS: replace the phone and workshop address. -->
         <dl class="details">
-          <div><dt>Email</dt><dd>hello@example.com</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:parker101watches@gmail.com">parker101watches@gmail.com</a></dd></div>
           <div><dt>Phone</dt><dd>+1 (000) 000-0000</dd></div>
           <div><dt>Workshop</dt><dd>Street address, City, Country</dd></div>
         </dl>
       </section>
 
       <section aria-label="Send us a message">
-        <!-- EMAIL SETUP: paste your free Web3Forms access key as the value of the first hidden input below.
-             Get one at https://web3forms.com (enter the email address that should receive the messages). -->
-        <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE">
-          <input type="hidden" name="subject" value="New enquiry from the website">
-          <input type="hidden" name="from_name" value="Website contact form">
-          <div class="hp" aria-hidden="true"><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <!-- EMAIL: messages go to parker101watches@gmail.com through FormSubmit (formsubmit.co).
+             The first message ever sent triggers an activation email to that inbox; see README.md. -->
+        <form id="contact-form" class="form" action="https://formsubmit.co/parker101watches@gmail.com" method="POST"
+              data-endpoint="https://formsubmit.co/ajax/parker101watches@gmail.com">
+          <input type="hidden" name="_subject" value="New enquiry from the Parker 101 website">
+          <input type="hidden" name="_template" value="table">
+          <div class="hp" aria-hidden="true"><label>Leave this box empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
           <div class="field">
             <label for="name">Name</label>

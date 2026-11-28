@@ -1,5 +1,5 @@
-/* Contact form: sends the message to your inbox through Web3Forms.
-   The access key lives in contact.html (hidden input named "access_key"). */
+/* Contact form: sends the message to parker101watches@gmail.com through FormSubmit (formsubmit.co).
+   The address is in the form's data-endpoint and action attributes in contact.html. */
 (function () {
   var form = document.getElementById("contact-form");
   if (!form) return;
@@ -19,44 +19,43 @@
     status.className = "status" + (kind ? " " + kind : "");
   }
 
+  function showSent(email) {
+    var sent = document.getElementById("sent");
+    document.getElementById("sent-email").textContent = email;
+    form.hidden = true;
+    sent.hidden = false;
+    sent.focus();
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
-    var key = form.elements["access_key"].value;
-    if (!key || key.indexOf("PASTE") === 0) {
-      console.error("Contact form: add your Web3Forms access key to contact.html (see README.md).");
-      say("Message not sent. This form is not connected to email yet.", "err");
-      return;
-    }
-
     var data = {
-      access_key: key,
-      subject: "New enquiry from the website",
-      from_name: "Parker 101 website",
+      _subject: form.elements["_subject"].value,
+      _template: "table",
+      _captcha: "false",
       name: form.elements["name"].value.trim(),
       email: form.elements["email"].value.trim(),
-      phone: form.elements["phone"].value.trim(),
-      message: form.elements["message"].value.trim(),
-      botcheck: form.elements["botcheck"].checked
+      phone: form.elements["phone"].value.trim() || "(not given)",
+      message: form.elements["message"].value.trim()
     };
+
+    // Bots fill the hidden box. Show them a success screen and send nothing.
+    if (form.elements["_honey"].value) { showSent(data.email); return; }
 
     button.disabled = true;
     say("Sending…", "");
 
-    fetch("https://api.web3forms.com/submit", {
+    fetch(form.dataset.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(data)
     })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, body: j }; }); })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && String(j.success) === "true", body: j }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error((res.body && res.body.message) || "Request failed");
-        var sent = document.getElementById("sent");
-        document.getElementById("sent-email").textContent = data.email;
-        form.hidden = true;
-        sent.hidden = false;
-        sent.focus();
+        showSent(data.email);
       })
       .catch(function (err) {
         console.error("Contact form:", err);
